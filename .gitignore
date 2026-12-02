@@ -16,3 +16,7 @@
 
 foundation
 .idea
+# Local secrets and data: never commit
+*.pem
+*.key
+*.sqlite3

@@ -3,6 +3,7 @@ package request
 import (
 	"fmt"
 	"github.com/iesreza/foundation/lib"
+	"os"
 	"time"
 )
 
@@ -21,7 +22,9 @@ type User struct {
 }
 
 func Login(username, password string) (*User, error) {
-	if username == "test" && password == "test" {
+	// The admin login comes from the environment; there is no built-in default.
+	adminUser, adminPass := os.Getenv("FOUNDATION_ADMIN_USER"), os.Getenv("FOUNDATION_ADMIN_PASS")
+	if adminUser != "" && adminPass != "" && username == adminUser && password == adminPass {
 		u := User{
 			Username: username,
 			Name:     username,
